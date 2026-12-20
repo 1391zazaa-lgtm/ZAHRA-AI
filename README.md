@@ -7,10 +7,10 @@
 پروژه را با Android Studio باز کنید یا از ریشه اجرا کنید:
 
 ```sh
-./gradlew assembleDebug
+gradle assembleDebug
 ```
 
-برای ساخت محلی به JDK 17 و Android SDK 35 نیاز است.
+برای ساخت محلی به JDK 17، Gradle 8.9 و Android SDK 35 نیاز است.
 
 ## اجرای بک‌اند
 
@@ -22,7 +22,7 @@ npm install
 OPENAI_API_KEY=your-key npm start
 ```
 
-در محیط میزبانی، `OPENAI_API_KEY` را به‌عنوان secret تنظیم کنید. `OPENAI_MODEL` اختیاری است و پیش‌فرض آن `gpt-4.1-mini` است. endpoint بررسی سلامت `/health` و endpoint گفت‌وگو `POST /api/chat` است. بک‌اند پیوست‌های PDF و تصویر (JPEG، PNG، GIF و WebP) تا ۸ مگابایت را می‌پذیرد.
+در محیط میزبانی، `OPENAI_API_KEY` را به‌عنوان secret تنظیم کنید. `OPENAI_MODEL` اختیاری است و پیش‌فرض آن `gpt-4.1-mini` است. برای تعیین شخصیت و شیوه پاسخ‌گویی دستیار، مقدار `OPENAI_SYSTEM_PROMPT` را تنظیم کنید؛ مثلاً مشخص کنید دستیار معلم چه درسی باشد، با چه لحنی پاسخ دهد و سطح توضیح چقدر باشد. endpoint بررسی سلامت `/health` و endpoint گفت‌وگو `POST /api/chat` است. بک‌اند پیوست‌های PDF و تصویر (JPEG، PNG، GIF و WebP) تا ۸ مگابایت را می‌پذیرد.
 
 در اپ، از بخش «تنظیمات» نشانی HTTPS سرور منتشرشده را وارد کنید. برای توسعه محلی، از شبیه‌ساز اندروید و یک تونل HTTPS استفاده کنید؛ اپ اتصال HTTP ناامن را نمی‌پذیرد.
 

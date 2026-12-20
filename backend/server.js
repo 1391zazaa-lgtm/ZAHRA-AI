@@ -18,6 +18,11 @@ app.use(rateLimit({
 
 const key = process.env.OPENAI_API_KEY;
 const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+const systemPrompt = process.env.OPENAI_SYSTEM_PROMPT ||
+    "You are ZAHRA AI, a helpful Persian-language learning assistant. Reply in Persian unless the user asks otherwise.";
+if (systemPrompt.length > 10_000) {
+    throw new Error("OPENAI_SYSTEM_PROMPT must be 10,000 characters or fewer");
+}
 
 app.get("/health", (_req, res) => {
     res.json({ ok: true });
@@ -44,7 +49,10 @@ app.post("/api/chat", async (req, res) => {
         }
     }
 
-    let input = messages.map(({ role, content }) => ({ role, content }));
+    let input = [
+        { role: "system", content: systemPrompt },
+        ...messages.map(({ role, content }) => ({ role, content }))
+    ];
     const attachment = req.body?.attachment;
     if (attachment !== undefined) {
         if (messages.at(-1).role !== "user") {
@@ -79,9 +87,7 @@ app.post("/api/chat", async (req, res) => {
             return res.status(415).json({ error: "Only PDF and common image attachments are supported" });
         }
 
-        input = input.map((item, index) => index === input.length - 1
-            ? { role: "user", content: parts }
-            : item);
+        input[input.length - 1] = { role: "user", content: parts };
     }
 
     try {
